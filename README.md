@@ -25,6 +25,8 @@ Type names that do not contain the product name are unchanged, `CsvConfiguration
 `CsvRecordAttribute`, `CsvFormatException`, `CsvMode` and the rest. CsvHelper 34.1 does not define a
 `CsvHelperException`; its exceptions are `CsvFormatException` and `CsvValidationException`.
 
+The CsvHelper `Name` attribute is replaced with `[CsvColumn("Item(Product/Service)")]` in CsvKit.
+
 ## Install
 
 ```
