@@ -124,6 +124,7 @@ versioning uses [MinVer](https://github.com/adamralph/minver) and tags use the `
 CsvKit is a modified fork of CsvHelper, copyright (c) Josh Close and the CsvHelper contributors. Upstream is dual
 licensed under MS-PL and Apache-2.0; this fork is distributed under the Apache License, Version 2.0. The upstream
 license text is kept unchanged in [LICENSE.txt](LICENSE.txt), and [NOTICE](NOTICE) records the origin of the code
-and lists the changes made in this fork.
+and lists the changes made in this fork. The Apache License, Version 2.0 text that CsvKit is distributed under is
+in [LICENSE](LICENSE).
 
 Upstream project: <https://github.com/JoshClose/CsvHelper>
