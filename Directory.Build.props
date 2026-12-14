@@ -1,0 +1,12 @@
+<Project>
+
+	<PropertyGroup>
+		<Authors>Tateeda</Authors>
+		<LangVersion>latest</LangVersion>
+		<Deterministic>true</Deterministic>
+		<Nullable>enable</Nullable>
+		<!-- The fork's strong name public key (CsvKit.snk), used by InternalsVisibleTo. -->
+		<CsvKitPublicKey>00240000048000009400000006020000002400005253413100040000010001004106c9fc6399bf2ebbe2a34fe92b8b66b6f9fb0df1fbcea0ead902d1300a8e1b2d782f760a3fa794c73e401577a0b0d0b8dbe7b7a0b6ea8450c1f466255fd738cc6cea2efeeac4e48efb4451adc9073e750244121a89ef1782c1f4f6c8667050df890fa3b52d04a31095b9581e6694a62faf1679c8c48d739efa7f3ab54dd1b3</CsvKitPublicKey>
+	</PropertyGroup>
+
+</Project>

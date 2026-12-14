@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<ServerGarbageCollection>false</ServerGarbageCollection>
+		<ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+		<TieredPGO>true</TieredPGO>
+		<NoWarn>$(NoWarn);CA1822</NoWarn>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<!-- Signed with the library's key: its InternalsVisibleTo names this assembly by that public key. -->
+		<SignAssembly>true</SignAssembly>
+		<AssemblyOriginatorKeyFile>..\..\src\CsvKit\CsvKit.snk</AssemblyOriginatorKeyFile>
+		<PublicSign Condition="$([MSBuild]::IsOSPlatform('Windows')) != 'true'">true</PublicSign>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\CsvKit\CsvKit.csproj" />
+		<!-- For LinqBenchmarks; it also makes the generator write the projections of PackageAsset. -->
+		<ProjectReference Include="..\..\src\CsvKit.Linq\CsvKit.Linq.csproj" />
+		<ProjectReference Include="..\..\src\CsvKit.Generators\CsvKit.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
+		<PackageReference Include="Sep" Version="0.17.1" />
+		<PackageReference Include="Sylvan.Data.Csv" Version="1.4.4" />
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,18 @@
+.vs/
+bin/
+obj/
+*NCrunch*/
+artifacts/
+.tmp/
+cache/
+.idea/
+TestResults/
+
+*.user
+*.psess
+*.log
+
+# Benchmark reports and dotnet-trace profiles (bench/CsvKit.Benchmarks).
+BenchmarkDotNet.Artifacts/
+*.nettrace
+*.speedscope.json

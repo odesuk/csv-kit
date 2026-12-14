@@ -1,0 +1,71 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- The same targets as CsvKit, whose builds it runs on. -->
+		<TargetFrameworks>net10.0;net8.0;netstandard2.1;netstandard2.0;net47</TargetFrameworks>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<RootNamespace>CsvKit.Linq</RootNamespace>
+		<AssemblyName>CsvKit.Linq</AssemblyName>
+		<Description>A LINQ provider for CsvKit: queries that read only the columns and rows they use, join with other LINQ providers, and write their results as CSV.</Description>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<Authors>Tateeda</Authors>
+		<Copyright>Copyright © 2026 Tateeda</Copyright>
+		<PackageId>CsvKit.Linq</PackageId>
+		<PackageTags>csv;csvkit;linq;iqueryable;query;comma;separated;value;delimited</PackageTags>
+		<PackageIcon>icon.png</PackageIcon>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageProjectUrl>https://github.com/odesuk/csv-kit</PackageProjectUrl>
+		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+		<PublishRepositoryUrl>true</PublishRepositoryUrl>
+		<RepositoryUrl>https://github.com/odesuk/csv-kit</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<MinVerDefaultPreReleaseIdentifiers>preview.0</MinVerDefaultPreReleaseIdentifiers>
+		<MinVerTagPrefix>v</MinVerTagPrefix>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+		<EmbedUntrackedSources>true</EmbedUntrackedSources>
+		<ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<!-- Strong named with CsvKit's key, like CsvKit itself: strong named assemblies can reference it. -->
+		<SignAssembly>true</SignAssembly>
+		<AssemblyOriginatorKeyFile>..\CsvKit\CsvKit.snk</AssemblyOriginatorKeyFile>
+		<PublicSign Condition="$([MSBuild]::IsOSPlatform('Windows')) != 'true'">true</PublicSign>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net6.0'))">
+		<!-- The query provider compiles expressions and needs reflection, which its public types say with
+		     [RequiresDynamicCode] and [RequiresUnreferencedCode]; the analyzers check that nothing else does. -->
+		<IsAotCompatible>true</IsAotCompatible>
+		<IsTrimmable>true</IsTrimmable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="MinVer" Version="6.0.0" PrivateAssets="All" />
+		<PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.405" PrivateAssets="All" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- PrivateAssets none: the package's dependency on CsvKit keeps its analyzers, so the [CsvRecord] generator
+		     reaches applications that reference only CsvKit.Linq. -->
+		<ProjectReference Include="..\CsvKit\CsvKit.csproj" PrivateAssets="none" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\icon.png" Pack="true" PackagePath="" Visible="False" />
+		<None Include="..\..\README.md" Pack="true" PackagePath="" Visible="False" />
+		<None Include="..\..\NOTICE" Pack="true" PackagePath="" Visible="False" />
+		<None Include="..\..\LICENSE.txt" Pack="true" PackagePath="" Visible="False" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="CsvKit.Linq.Tests" Key="$(CsvKitPublicKey)" />
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,39 @@
+CsvKit
+Copyright (c) 2026 Tateeda
+
+This product is a modified fork of CsvHelper
+(https://github.com/JoshClose/CsvHelper), copyright (c) Josh Close and the
+CsvHelper contributors, distributed under the Microsoft Public License (MS-PL)
+or the Apache License, Version 2.0. The fork is distributed under the Apache
+License, Version 2.0. See LICENSE.txt.
+
+The fork is based on CsvHelper 34.1.0 (upstream commit
+b4151b6dbafc90de35a3016ba96218ecc4e6f88c).
+
+Changes made in this fork, as required by section 4(b) of the Apache License,
+Version 2.0:
+
+- The CsvKit project is a rename of the upstream project: the namespaces, the
+  assemblies, the NuGet package IDs and the project and directory names are
+  CsvKit, CsvKit.Linq and CsvKit.Generators where upstream used CsvHelper,
+  CsvHelper.Linq and CsvHelper.Generators. Public type names that contained the
+  upstream product name were renamed with the same token.
+- The assemblies are signed with a new strong-name key pair (CsvKit.snk) owned
+  by this fork; the upstream key is not used and not distributed.
+- The upstream documentation site (the docs/ directory and the published site
+  at joshclose.github.io) is not part of this fork.
+- The upstream logo and other trademark artwork were removed; the fork uses its
+  own icon.
+- The build, packaging and release automation was replaced. Versioning uses
+  MinVer with the v tag prefix, and packages carry SourceLink and symbol
+  packages.
+- The upstream GitVersion configuration, NCrunch configuration, editor settings
+  and CI workflows were removed.
+- The package metadata (Authors, Copyright, project URL, repository URL,
+  description of the package) was changed to describe this fork.
+- The code itself is unchanged apart from the rename, the change of the
+  strong-name key and the removal of the files listed above.
+
+CsvHelper is a trademark of its author. This fork does not claim any rights to
+the upstream name, logo or other marks, and the names are used only to describe
+the origin of this work.
